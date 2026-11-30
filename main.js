@@ -16,7 +16,6 @@ function syncThemeUI(){
   const theme=currentTheme();
   if (themeButton){
     themeButton.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');
-    themeButton.setAttribute('aria-pressed',String(theme==='dark'));
   }
   document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute('content',theme==='dark'?'#10122f':'#ffffff'));
 }

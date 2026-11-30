@@ -1,4 +1,11 @@
 /* PHALINX 8.0 — clean editorial studio look */
+/* Self-hosted fonts (SIL Open Font License, see assets/fonts/OFL-*.txt), Latin subset */
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-tight-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/inter-tight-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format('woff2')}
 :root{
   color-scheme:light;
   --navy:#10122f;
@@ -8,7 +15,8 @@
   --field:#ffffff;
   --ink:#10122f;
   --ink-2:#2d3052;
-  --muted:#86889f;
+  --muted:#686a83;
+  --muted-display:#86889f;
   --line:#e7e5e1;
   --dark:#10122f;
   --dark-2:#1a1d42;
@@ -28,7 +36,7 @@
   --icon-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.6 2.6L13 6.4' fill='none' stroke='%2310122f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --icon-select:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2310122f' stroke-width='1.5'/%3E%3C/svg%3E");
   --accent:#fcca94;
-  --accent-ink:#b9784a;
+  --accent-ink:#985e33;
   --radius-lg:28px;
   --radius:20px;
   --radius-sm:12px;
@@ -41,7 +49,7 @@
 /* Dark theme: follows the system setting unless the visitor picks one with the header toggle */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
   --bg:#10122f;--bg-soft:#151838;--surface:#1b1e45;--field:#13163a;
-  --ink:#f1f0f6;--ink-2:#c6c7dc;--muted:#9496b6;--line:rgba(255,255,255,.1);
+  --ink:#f1f0f6;--ink-2:#c6c7dc;--muted:#9496b6;--muted-display:#9496b6;--line:rgba(255,255,255,.1);
   --dark:#090b22;--dark-2:#13163a;--dark-line:rgba(255,255,255,.1);
   --btn-bg:#f1f0f6;--btn-fg:#10122f;--btn-hover:#fcca94;
   --glass:rgba(16,18,47,.86);--header-bg:rgba(16,18,47,.82);
@@ -53,7 +61,7 @@
   --accent-ink:#f0b57d}}
 :root[data-theme="dark"]{color-scheme:dark;
   --bg:#10122f;--bg-soft:#151838;--surface:#1b1e45;--field:#13163a;
-  --ink:#f1f0f6;--ink-2:#c6c7dc;--muted:#9496b6;--line:rgba(255,255,255,.1);
+  --ink:#f1f0f6;--ink-2:#c6c7dc;--muted:#9496b6;--muted-display:#9496b6;--line:rgba(255,255,255,.1);
   --dark:#090b22;--dark-2:#13163a;--dark-line:rgba(255,255,255,.1);
   --btn-bg:#f1f0f6;--btn-fg:#10122f;--btn-hover:#fcca94;
   --glass:rgba(16,18,47,.86);--header-bg:rgba(16,18,47,.82);
@@ -77,7 +85,7 @@ figure{margin:0}
 .skip-link{position:fixed;z-index:10000;top:-80px;left:12px;background:var(--btn-bg);color:var(--btn-fg);padding:10px 16px;border-radius:999px}
 .skip-link:focus{top:12px}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.muted{color:var(--muted)}
+.muted{color:var(--muted-display)}
 
 /* Image frames fall back to a soft tone if a remote photo can't load */
 .hero-media,.work-media,.service-thumb,.phase-media,.about-photo{background:linear-gradient(135deg,var(--ph-1),var(--ph-2));overflow:hidden}
@@ -330,6 +338,7 @@ figure{margin:0}
 .footer-links a{color:rgba(255,255,255,.7);font-size:15px;transition:color .2s}
 .footer-links a:hover{color:#fff}
 .footer-wordmark{font-family:var(--display);font-weight:700;font-size:clamp(90px,24vw,360px);letter-spacing:-.075em;line-height:.8;color:rgba(255,255,255,.06);margin:16px 0 40px;white-space:nowrap;user-select:none}
+.footer-wordmark::before{content:"phalinx"}
 .footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.45)}
 
 /* MODAL */
@@ -353,7 +362,7 @@ img.is-broken{visibility:hidden}
 /* THANK YOU */
 .thanks-page{min-height:100vh;display:grid;place-items:center;padding:40px 20px;background:var(--bg-soft)}
 .thanks-card{max-width:640px;background:var(--surface);border-radius:var(--radius-lg);padding:56px 48px;text-align:left}
-.thanks-card .brand{margin-bottom:56px}
+.thanks-card .brand{display:flex;width:max-content;margin-bottom:56px}
 .thanks-card h1{font-family:var(--display);font-weight:600;font-size:clamp(36px,5vw,56px);letter-spacing:-.045em;line-height:1.02;margin:0 0 20px}
 .thanks-card p{color:var(--ink-2);font-size:17px;margin:0 0 32px}
 
