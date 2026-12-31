@@ -444,6 +444,6 @@ img.is-broken{visibility:hidden}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .marquee-track{animation:none}
-  .reveal{opacity:1;transform:none;transition:none}
+  .reveal,.js .reveal{opacity:1;transform:none;transition:none}
   .hero-media img,.work-media img,.service-thumb{transition:none;transform:none}
 }
