@@ -7,7 +7,7 @@ Full visual rebuild inspired by modern product-studio sites (Ramotion-style): wh
 The site follows the visitor's system setting. A sun/moon button in the header switches modes, and the choice is remembered in that browser (`localStorage` key `phalinx-theme`). Colors live as CSS variables at the top of `styles.css`: the light values in `:root`, the dark values in the `[data-theme="dark"]` block and its matching `prefers-color-scheme` block. Change both dark blocks together.
 
 ## Photography
-Section imagery is hotlinked from Unsplash (images.unsplash.com) under the Unsplash License. Every photo has a `srcset`, so phones download a small version and desktops a large one. If any photo fails to load, its frame falls back to a neutral tone. To swap a photo, change its photo ID in the `src`, `srcset` (and, for the hero, the `<link rel="preload">` in `<head>`).
+Section imagery is hotlinked from Unsplash (images.unsplash.com) under the Unsplash License. The hero photo is the exception: it is self-hosted in `assets/img/` (WebP, 640–2000 px) so the first screen loads faster on phones. Every photo has a `srcset`, so phones download a small version and desktops a large one. If any photo fails to load, its frame falls back to a neutral tone. To swap a photo, change its photo ID in the `src`, `srcset` (and, for the hero, the `<link rel="preload">` in `<head>`).
 
 ## Performance, SEO and accessibility
 - Fonts (Inter Tight, Inter) are self-hosted in `assets/fonts/` under the SIL Open Font License; the two above-the-fold weights are preloaded.
