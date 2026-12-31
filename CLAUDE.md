@@ -16,4 +16,4 @@ Our studio's own site (phalinx.space): brand and web services, pricing and inqui
 - The header "Start a Conversation" link scrolls to the inquiry section. Every other inquiry link opens the modal, and package buttons preselect their service.
 - Payments are Stripe invoices after a signed proposal. There's no on-site checkout, so don't add one.
 - Prices are proposed launch prices. Confirm with the user before changing them.
-- Photos are hotlinked from Unsplash, and each frame needs a neutral fallback.
+- Photos are hotlinked from Unsplash, except the hero, which is self-hosted in `assets/img/` for load speed. Each frame needs a neutral fallback.

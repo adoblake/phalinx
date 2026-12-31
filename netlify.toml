@@ -20,3 +20,9 @@
   for = "/assets/*.png"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# Self-hosted photos (the hero): cache for a week, then revalidate.
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
